@@ -67,10 +67,11 @@ in with their own Omphalis account.
 
 ## Errors
 
-- **Plan requirement.** `library_save` needs a paid Omphalis plan. On Free the
-  call fails with a message naming the plan requirement. Do not retry; tell the
-  user that saving from an agent needs a paid plan and that plans are at
-  https://omphalis.ai/pricing.
+- **Plan requirement.** `library_save` needs the Omphalis trial, Pro, Premium
+  or Scholar. On Free and Lite the call fails with a message naming the plan
+  requirement; Lite connected-app access is read-only. Do not retry; tell the
+  user that saving from an agent starts at Pro ($9 a month, academic $4.50)
+  and that plans are at https://omphalis.ai/pricing.
 - **Unauthorized (401).** The connection refreshes once on its own. If it still
   fails, ask the user to reconnect Omphalis. Do not loop.
 - **Insufficient scope.** The user did not grant `library:write`. Ask them to

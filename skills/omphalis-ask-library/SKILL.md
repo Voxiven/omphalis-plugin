@@ -65,8 +65,9 @@ call opens an Omphalis sign-in and consent screen in the browser.
 
 ## Errors
 
-- **Plan requirement.** `library_ask` needs a paid Omphalis plan. On Free it
-  fails with a message naming the plan requirement. Do not retry. Fall back to
+- **Plan requirement.** `library_ask` needs the Omphalis trial, Pro, Premium
+  or Scholar. On Free and Lite it fails with a message naming the plan
+  requirement; Lite connected-app access is read-only. Do not retry. Fall back to
   `search_library` plus `library_get`, which work on every plan, and answer from
   what you read, with the same citations.
 - **Unauthorized (401).** Refresh happens once on its own. If it still fails,

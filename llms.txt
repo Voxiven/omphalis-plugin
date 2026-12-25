@@ -4,7 +4,7 @@
 
 Omphalis is a workspace for understanding articles, PDFs, videos and podcasts. This repository is the plugin and MCP client configuration. The server is hosted at `https://app.omphalis.ai/api/v2/mcp` (Streamable HTTP). Sign-in is OAuth 2.1 with PKCE. There is no API key in this repository.
 
-There's a free plan. Read tools work on every plan. The MCP tools `library_save`, `marks_create`, and `library_ask` need a paid plan. Current plan details are on the pricing page.
+There's a free plan, with 40 comprehension units a month, and a 14-day trial with no card required and 150 comprehension units. Paid plans are Lite $4, Pro $9, Premium $19 and Scholar $39 a month, with academic pricing at half price on Pro, Premium and Scholar. Read tools work on every plan; Free connected apps share 10 reads a day with excerpts and Lite is read-only. The MCP tools `library_save`, `marks_create`, and `library_ask` need the trial, Pro, Premium or Scholar. Current plan details are on the pricing page.
 
 ## Links
 
