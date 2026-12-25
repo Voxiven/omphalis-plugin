@@ -126,29 +126,32 @@ connection guide is https://omphalis.ai/auth.md.
 `library_get`, `marks_get`, `library_ask`, `notebooks_list`,
 `notebooks_create`, and `notebooks_append`.
 
-A paid plan is required for `library_save` and `library_ask`. `marks_create`
-also needs a paid plan; these skills do not call it. Read tools work on every
-plan, including Free. The server refuses a gated call with a message naming
-the plan requirement.
+Saving and Ask need the trial, Pro, Premium or Scholar: `library_save`,
+`library_ask` and `marks_create` are not available on Free or Lite. Lite
+connected-app access is read-only. Read tools work on every plan, including
+Free, where connected apps share 10 reads a day and return excerpts. The
+server refuses a gated call with a message naming the plan requirement.
 
 | Tool | Scope | Kind | Plan |
 | --- | --- | --- | --- |
-| `library_save` | `library:write` | Write | Paid plan |
-| `library_organize` | `library:write` | Write, undoable | Not named as a paid tool |
+| `library_save` | `library:write` | Write | Trial, Pro, Premium or Scholar |
+| `library_organize` | `library:write` | Write, undoable | Trial, Pro, Premium or Scholar |
 | `library_get`, `library_list`, `tags_list` | `library:read` | Read | Every plan, including Free |
 | `collections_list`, `spaces_list` | `collections:read` | Read | Every plan, including Free |
 | `search_library` | `search:read` | Read | Every plan, including Free |
 | `marks_get` | `marks:read` | Read | Every plan, including Free |
-| `library_ask` | `library:synthesize` | Read | Paid plan |
+| `library_ask` | `library:synthesize` | Read | Trial, Pro, Premium or Scholar |
 | `notebooks_list` | `notebooks:read` | Read | Every plan, including Free |
-| `notebooks_create`, `notebooks_append` | `notebooks:write` | Write, append-only | Not named as a paid tool |
+| `notebooks_create`, `notebooks_append` | `notebooks:write` | Write, append-only | Trial, Pro, Premium or Scholar |
 
 The server exposes more tools than these. The full list and the scope each
 needs are in https://omphalis.ai/auth.md.
 
 On https://omphalis.ai/pricing, connecting any MCP client to read the Library
-is on every plan. Saving items and adding notes through that connection is on
-the paid plans.
+is on every plan: Free shares 10 reads a day with excerpts, Lite reads full
+items read-only, and Pro, Premium and Scholar read and write. Saving items
+and adding notes through that connection starts at Pro, and works during
+the trial.
 
 Rate limit: 120 requests per rolling 60 seconds per user, shared across every
 agent the user has connected.
@@ -156,20 +159,28 @@ agent the user has connected.
 ## Plans
 
 Read tools (listing, reading, searching your Library, reading Marks,
-Collections, Connections and notebooks) work on every plan, including Free.
-Saving (`library_save`), creating Marks (`marks_create`) and Ask
-(`library_ask`) need a paid plan; the server refuses them on Free with a
-message naming the plan requirement.
+Collections, Connections and notebooks) work on every plan, including Free,
+where connected apps share 10 reads a day and return excerpts. Lite reads
+full items read-only. Saving (`library_save`), creating Marks
+(`marks_create`), adding notes and Ask (`library_ask`) need the trial, Pro,
+Premium or Scholar; the server refuses them on Free and Lite with a message
+naming the plan requirement.
 
-New accounts get a 30-day trial, no card required, with 600 comprehension
-units, 200 Ask voice minutes and 15 assistant answers a day. After that:
+New accounts get a 14-day trial, no card required, with 150 comprehension
+units, 200 Ask voice minutes and 15 assistant answers a day. After that the
+account moves to Free unless a paid plan is chosen:
 
 | Plan | Price | Comprehension units |
 | --- | --- | --- |
-| Free | $0 | 100 a month |
+| Free | $0 | 40 a month |
+| Lite | $4 a month | 100 a month |
 | Pro | $9 a month | 300 a month |
 | Premium | $19 a month | 600 a month |
 | Scholar | $39 a month | 1,200 a month |
+
+Academic pricing is half price on Pro, Premium and Scholar for verified
+students, researchers and faculty: Pro $4.50, Premium $9.50 and Scholar
+$19.50 a month. Lite is not discounted.
 
 Current details: https://omphalis.ai/pricing
 
@@ -221,9 +232,10 @@ Omphalis can be used inside ChatGPT.
 
 ### Does Omphalis have a free plan?
 
-There's a free plan. MCP read tools work on it. `library_save`,
-`marks_create`, and `library_ask` need a paid plan. See
-https://omphalis.ai/pricing.
+There's a free plan, with 40 comprehension units a month. MCP read tools
+work on it, sharing 10 reads a day with excerpts. `library_save`,
+`marks_create`, and `library_ask` need the trial, Pro, Premium or Scholar;
+Lite connected-app access is read-only. See https://omphalis.ai/pricing.
 
 ### Do I need an API key for Omphalis MCP?
 
